@@ -16,14 +16,52 @@ HTML email signature built from the Figma artboard
 | `images/badges.png` | Accreditation strip, 164 × 35. |
 | `tools/` | Build and verification scripts, plus their source images. Not shipped. |
 
+## Hosting on jsDelivr
+
+Images are served from jsDelivr's GitHub-backed CDN — no separate upload step,
+jsDelivr just mirrors files out of a public GitHub repo.
+`signature.html` already points at
+`https://cdn.jsdelivr.net/gh/imdadul-dev/arrk-email-signature@v1.0.0/images/...`,
+which resolves once this repo is pushed and tagged:
+
+```sh
+# 1. create an empty PUBLIC repo named arrk-email-signature under imdadul-dev
+#    on github.com first (no README/license — this folder already has one)
+
+# 2. from this folder:
+git remote add origin https://github.com/imdadul-dev/arrk-email-signature.git
+git push -u origin main
+
+# 3. tag the release the URLs pin to
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+jsDelivr caches aggressively (its CDN layer refreshes roughly every 7 days,
+sometimes slower). That's fine for a versioned tag like `@v1.0.0`, which should
+never change contents once pushed — but it means **don't overwrite files under
+an existing tag**. To update an image later, replace the file, commit, tag a
+new version (`v1.0.1`), push the tag, and bump the version in `signature.html`'s
+image URLs to match. Pinning to `@main` instead of a tag is possible but not
+recommended — it also gets cached for a while, and installed signatures would
+silently show stale images during that window.
+
+You can sanity-check a URL resolves with:
+
+```sh
+curl -I https://cdn.jsdelivr.net/gh/imdadul-dev/arrk-email-signature@v1.0.0/images/left-panel.png
+```
+
+(the first request after a tag is pushed can take a minute or two to
+propagate — a 404 immediately after pushing isn't necessarily wrong, retry
+shortly after)
+
 ## Installing
 
-1. **Host the images.** Upload the five files in `images/` somewhere publicly
-   reachable over HTTPS. Mail clients will not load `file://` or attachment-relative
-   paths, so this step is not optional.
-2. **Point the markup at them.** In `signature.html`, find/replace `images/` with
-   your hosted prefix, e.g. `https://arrk.example.com/sig/`.
-3. **Install it.**
+1. **Push and tag the repo** — see "Hosting on jsDelivr" above. Skip this if
+   you're hosting images elsewhere and find/replace the `cdn.jsdelivr.net/...`
+   prefix in `signature.html` with your own HTTPS host instead.
+2. **Install it.**
    - *Outlook / Apple Mail / most desktop clients:* open `signature.html` in a
      browser, select the signature, copy, and paste into the signature editor.
    - *Gmail, Outlook Web, or any client with an HTML source field:* paste the
