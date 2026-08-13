@@ -1,3 +1,7 @@
 # local preview/build outputs — not needed in the hosted repo
 preview.png
 render*.png
+tools/*.ttf
+tools/render-with-poppins.html
+tools/master-render.png
+.claude/

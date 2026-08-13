@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ARRK Email Signature — Giles Mason (Gmail-safe)</title>
+</head>
+<body style="margin:0;padding:24px;background:#f4f4f4;">
+
+<!--
+  GMAIL-SAFE variant of the ARRK signature.
+
+  Gmail's signature editor (web and app pull from the same stored value)
+  rewrites pasted HTML on the way in: it strips <table>/<tr>/<td> structure
+  and drops background-color on cells, regardless of how the source markup
+  is built. signature.html's multi-column table looks right everywhere it's
+  injected as raw HTML, but breaks the moment someone pastes it into
+  Settings > Signature — that's what this file works around.
+
+  Strategy: put nothing at risk. The whole card is one flattened image
+  (images/signature-full.png, built by tools/crop-master.js from a render
+  using the real Poppins font — safe here because it's baked into pixels,
+  not live text Gmail has to render), so there's no table for Gmail to
+  mangle. Underneath it, three plain lines carry the live tel:/https:/
+  mailto: links — bold text and hyperlinks are the two things Gmail's
+  sanitizer reliably keeps.
+-->
+
+<!-- ==== COPY FROM HERE ==== -->
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;border-spacing:0;">
+  <tr>
+    <td style="padding:0;">
+      <img src="https://cdn.jsdelivr.net/gh/imdadul-dev/arrk-email-signature@1.1.0/images/signature-full.png" width="700" alt="ARRK Europe — Giles Mason, Business Development Manager" style="display:block;border:0;outline:none;width:100%;max-width:700px;height:auto;">
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#333333;">
+      <a href="tel:+447773424518" style="color:#3265AE;text-decoration:none;font-weight:bold;">+44 (0)7773 424 518</a>
+      &nbsp;|&nbsp;
+      <a href="https://composites.arrk.com" style="color:#3265AE;text-decoration:none;font-weight:bold;">composites.arrk.com</a>
+      &nbsp;|&nbsp;
+      <a href="mailto:giles.mason@arrkeurope.com" style="color:#3265AE;text-decoration:none;font-weight:bold;">giles.mason@arrkeurope.com</a>
+    </td>
+  </tr>
+</table>
+<!-- ==== COPY TO HERE ==== -->
+
+</body>
+</html>
